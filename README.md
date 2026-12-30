@@ -30,6 +30,29 @@ GDGoC 동아리 Beginner 2팀에서 진행하는 **도서관 좌석 예약 웹 �
 GDGoC 동아리 Beginner 일정에 맞추어 약 2개월간 기획부터 설계, 개발을 진행합니다.
 
 
+## 시스템 구조
+
+![도서관 좌석 예약 시스템 구조](docs/images/architecture.png)
+
+- 로그인하면 세션 쿠키로 인증하고, `/auth` 외의 API는 로그인해야 쓸 수 있습니다.
+- 한 사람이 좌석 하나를 6시간 예약하고, 한 번 연장할 수 있습니다.
+- 스케줄러가 1분마다 끝난 예약을 완료 처리하고 좌석을 비웁니다.
+
+```text
+├─ frontend/src/
+│  ├─ pages/      메인, 로그인, 회원가입, 좌석 배치도
+│  ├─ api/        백엔드 호출 (auth, reservations, search)
+│  └─ mocks/      백엔드 없이 볼 때 쓰는 가짜 데이터
+└─ backend/LMS/
+   ├─ src/main/java/com/example/LMS/
+   │  ├─ config/  보안, 스케줄러 설정
+   │  └─ domain/  user, room, seat, reservation, history
+   ├─ init-scripts/init.sql
+   └─ compose.yaml   Oracle DB 컨테이너
+```
+
+---
+
 ## 주요 기능
 
 - 회원가입 및 로그인
@@ -45,12 +68,17 @@ GDGoC 동아리 Beginner 일정에 맞추어 약 2개월간 기획부터 설계,
 - HTML
 - CSS
 - JavaScript
-- React  
-- Vite  
+- React 18
+- Vite 7
+- React Router 7
+- axios
 
 ### Backend
-- Java
-- Spring 
+- Java 17
+- Spring Boot 3.5 (Web, Security, Data JPA)
+- Lombok
+- Gradle
+- Oracle Database Free (Docker)
 
 
 ### Design
@@ -71,6 +99,7 @@ GDGoC 동아리 Beginner 일정에 맞추어 약 2개월간 기획부터 설계,
 - Git
 - Node.js (LTS 권장) / npm
 - Java 17
+- Docker (Oracle DB 실행용)
 
 #### OS별 참고
 - Windows: PowerShell 또는 Git Bash 사용 가능  
@@ -88,6 +117,13 @@ cd Library-reservation
 ### Backend 실행 (Spring Boot)
 
 백엔드 프로젝트 경로: `backend/LMS`
+
+서버보다 DB를 먼저 켜야 합니다.
+
+```bash
+cd backend/LMS
+docker compose up -d
+```
 
 #### ▶ Windows (PowerShell)
 
